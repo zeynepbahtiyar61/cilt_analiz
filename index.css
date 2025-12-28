@@ -1,0 +1,371 @@
+ * * {
+    margin: 0;  /*tüm elemanların dış boşluklarını sıfırlar*/
+    padding: 0;  /*tüm elemanların iç boşluklarını sıfırlar*/
+    box-sizing: border-box; /*bir elemanın genişlik ve yüksekliğine padding ve border’ı da dahil eder*/
+}
+
+body {
+    font-family: Arial, sans-serif; 
+    background-color: #fff0f5;
+}
+
+/* ÜST MENÜ (ANA SAYFA)*/
+.ust-menu {
+    width: 100%;                             /*eleman sayfanın tamamı kadar geniş olur*/
+    padding: 20px 40px;                      /*yukarı-aşağı,sağ-sol boşlukları ayarlar*/
+    display: flex;                            /* kolay hizalamak için kullanılır*/
+    justify-content: space-between;           /*elemanlar yatayda iki uca itilir*/
+    align-items: center;                      /*elemanlar dikeyde ortalanır*/
+    background: rgb(255, 192, 203);         /*arka olan rengi*/
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);  /*hafif alt gölge verir*/
+    position: fixed;                          /*sayfa kaydırılsa bile sabit kalır*/
+    top: 0;                                   /*sayfanın en üst kısmına sabitler*/
+    left: 0;                                   /*sol kenara hizalar*/
+    z-index: 10;                               /*diğer elemanların üzerinde görülür*/
+    font-weight: bold;                         /*yazıları kalın yapar*/
+}
+.bolum {
+    padding: 80px 20px;             /*elemanların iç kısmına üstten-alttan,sağdan-soldan boşluk*/
+}
+
+.logo {
+ height: 50px;            
+    width: auto;             /*genişlik otomatik ayarlanır*/
+    display: block;          /*eleman bir blok gibi davranır*/
+    display: flex;           /*elemanı esnek konteyner yapar ve içindeki öğeleri kolayca hizalar*/    
+    align-items: center;     /*dikey olarak ortalar*/
+}
+.logo img {
+    max-height: 100px;   
+    height: auto;      
+    width: auto;        
+    display: block;     /*eleman blok gibi davranır*/
+}
+.menu-linkleri a {
+    margin-left: 25px;       /*elemanın sol tarafına boşluk bırakır*/
+    text-decoration: none;   /*metnin altındaki çizgiyi kaldırır*/
+    color: #333;
+    font-size: 16px;
+    transition: 0.3s;      /*yumuşak geçiş sağlar*/
+}
+.menu-linkleri a:hover {
+    color: #ad3c7e;         /*fare ile linkin üzerine gelince oluşan rengi ayarladık*/
+}
+
+/* ANA SAYFA İÇERİĞİ */
+.anaekran {
+    width: 100%;         /*eleman sayfanın tamamı kadar geniş olur*/
+    height: 70vh;       /*elemanın yüksekliği görünüm yüksekliğinin %70’i olur*/
+    background-image: url(https://media-pierre-fabre.wedia-group.com/api/wedia/dam/transform/jbcyk9ugcxa5kdsxrpkr9nur9a/av_institutionnel_juliet_4016-2-16x9?t=crop&x=-0.000&y=0.141&width=1.000&height=0.500&outputWidth=1920&outputHeight=540);
+    background-size: cover;       /*arka plan resmi elemanı tamamen kaplayacak şekilde ölçeklenir*/
+    background-position: center;  /*arka plan resmi ortalanır*/
+    background-repeat: no-repeat; /*arka plan resmi tekrarlanmaz*/
+    margin-top: 120px;            /*elemanın üstünde boşluk bırakır*/
+    border: 5px groove pink;    /*oluklu çerçeve eklenir*/
+
+    display: flex;            /*içindeki öğeleri hizalamayı kolaylaştırır*/
+    flex-direction: column;   /*flex içindeki öğeler dikey olarak üst üste yerleşir.*/
+    justify-content: center;  /*flex içindeki öğeler dikeyde ortalanır.*/
+     align-items: center;     /*flex içindeki öğeler  yatayda ortalanır.*/
+  
+    text-align: center;      /*eleman içindeki metin ortalanır*/
+    padding: 100px;           /*iç kısmında boşluk bırakma*/
+    color: white;
+}
+
+.anaekran h1 {
+    font-size: 38px;
+    margin-bottom: 15px;         /*yazının altına boşluk bırakma*/
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);    /*yazıya hafif gölge ekler*/
+}
+
+.anaekran p {
+    font-size: 22px;
+    max-width: 650px;        /*yazı alanının genişliği 650px'i geçemez*/
+    margin-bottom: 25px;     /*elemanın  alt tarafına dış boşluk verir.*/
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);  /*yazıya hafif gölge verir.*/
+}
+
+/* BUTON (ANA SAYFA) */
+.btn {
+    display: inline-block;   /*eleman satırı bozmaz ama kutu gibi ölçü alır.*/ 
+    padding: 12px 28px;   /*içten yukarı-aşağı,sağ-sol boşluk bırakır.*/
+    background-color: #795548;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;          
+    text-decoration: none;   /*altındaki çizgiyi kaldırır.*/
+    border-radius: 8px;      /*köşeyi yuvarlatır.*/
+    transition: 0.3s ease;  /*yumuşak geçiş sağlar*/
+}
+
+.btn:hover {
+    background-color: #efeaea;
+    color: #333;
+    transform: scale(1.05);   /*elemanı %105 oranında büyütür, yani biraz yakınlaştırır.*/
+}
+/*Burası sayfanın alt kısmı */
+           body {
+            margin-top: 110px; /* elemanın üstüne boşluk ekler*/
+            font-family: Arial, sans-serif;
+        }
+
+        .tanitim, .cilt-turleri, .nasil-calisir {
+            max-width: 900px;
+            margin: 30px auto;  /*elemanı üstten/altan 30px boşlukla yatayda ortalar.*/
+            padding: 20px;      /*elemanın iç kısmına her yerden 20px boşluk ekler*/
+            text-align: center;  /*metni yatayda ortalar*/
+        }
+
+        .tanitim h2, .cilt-turleri h2, .nasil-calisir h2{
+            font-size: 36px; 
+            margin-bottom: 15px;  /*elemanın alt tarafına dış boşluk verir*/
+            color: #150a10;
+        }
+
+        .tanitim p, .cilt-turleri ul, .nasil-calisir ol {
+            font-size: 22px; 
+            line-height: 1.6;   /*satırlar arasındaki boşluğu metin boyutunun 1.6 katı yapar*/
+            text-align: left;  /*metni sol tarafda hizalar*/
+            margin: 0 auto 20px auto;  /*üstüne 0, sağ ve soluna otomatik,altına 20px boşluk verir.*/
+        }
+    .tanitim {
+   max-width: 900px;
+    margin: 150px auto 40px auto;  /* üstten,alttan boşluk ve sağını ve solunu otomatik ayarlar */
+    padding: 40px;                  /*iç kısmına boşluk verilir*/
+    background-color: #fff5f5; 
+    border-radius: 20px;  /*köşeleri yuvarlatır*/
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1); /* hafif gölge verir*/
+    text-align: center;   /*metni ortalar*/
+    }
+    .tanitim h2 {
+    font-size: 36px;
+    color: #0b0508;
+    margin-bottom: 20px;  /*başlığın altına boşluk bırakır.*/
+    }
+    
+    .tanitim p {
+    font-size: 22px;
+    line-height: 1.6;  /*satırlar arasındaki boşluğu yazı boyutunun 1.6 katı yapar*/
+}  
+       
+
+       .cilt-turleri {
+    max-width: 900px;
+    margin: 60px auto;  /*üstten,alttan 60px boşluk,sağ-solu otomatik ayarlar*/
+    padding: 30px;  /*iç kısmına boşluk ekler*/
+    background-color: #fff5f5; 
+    border-left: 10px solid #795548;/* sol renkli çizgi */
+    border-right:10px solid #795548; /* sağ renkli çizgi */
+    border-radius: 15px;                        /*köşeleri yuvarlatır*/
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);   /*hafif bir gölge ekler*/
+
+}
+
+.cilt-turleri h2 {
+    font-size: 32px;
+    margin-bottom: 15px;   /*alt tarafına dış boşluk ekler*/
+}
+
+.cilt-turleri ul li {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+.nasil-calisir {
+    max-width: 900px;
+    margin: 60px auto;  /*üstten,alttan 60px boşluk,sağ-solu otomatik ayarlar*/
+    padding: 35px;      /*iç kısmına boşluk ekler*/
+    background-color:#fff5f5; 
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);  /*hafif bir gölge ekler*/
+    border-left: 10px solid #795548;
+    border-right:10px solid #795548;
+}
+
+.nasil-calisir h2 {
+    font-size: 34px;
+    margin-bottom: 20px;  
+}
+
+.nasil-calisir ol li {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+        .istatistik {
+    padding: 60px 40px;
+    text-align: center;
+    background-color:  rgb(255, 192, 203);
+    
+}
+
+.istatistik h2 {
+    margin-bottom: 50px;
+}
+
+.istatistik-kart {
+    display: inline-block; /*eleman satırı bozmaz ama kutu gibi ölçü alır*/
+    vertical-align: top;   /* çevresindeki diğer elemanlara göre dikeyde üstte hizalanır*/
+    background-color: white;
+    padding: 25px;
+    margin: 15px;
+    border-radius: 15px;
+    width: 250px;
+    height: 220px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.istatistik-kart h3 {
+    font-size: 36px;
+    color: #c47a7a;
+    margin-bottom: 15px; /*alta dış boşluk ekler*/
+    
+}
+       
+/* ANALİZ SAYFASI */
+.analiz {
+    max-width: 800px;
+    margin: 140px auto;  /*Üst ve altına 140px boşluk, sol ve sağı otomatik yatayda ortalar*/
+    background: linear-gradient(145deg,#ffe4e1,#fff); /* 145 derece açılı renk geçişli yapar*/
+    padding: 35px;  /*iç kısmına boşluk bırakır*/
+    border-radius: 18px; /*köşeleri yuvarlatır*/
+    text-align: center;  /*metinler ortalanır*/
+    box-shadow: 0 6px 20px rgba(0,0,0,.2);  /*hafif gölge eklenir*/
+}
+
+/* İLERLEME ÇUBUĞU */
+.progress {
+    height: 8px;
+    background: #f4b6c2;
+    border-radius: 10px;  
+    margin-bottom: 20px;  /*alt boşluk*/
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0;
+    background:	#FF00006B;
+    border-radius: 10px;
+}
+
+/* ANALİZ GÖRSEL */
+.soru-gorsel {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+/* ANALİZ SORU */
+#soru {
+    font-size: 44px;
+    margin-bottom: 50px;
+}
+
+/* SEÇENEKLER */
+.secenekler button {
+    width: 100%;
+    margin: 10px 0; /*Üst ve altına 10px boşluk, sol ve sağa 0 boşluk verir*/
+    padding: 14px;  /*iç boşluk*/
+    border: none; /*kenarlık kaldırır*/
+    border-radius: 12px;
+    background:#FF000029;
+    color: white;
+    font-weight: bold; /*yazıyı kalın yapar*/
+    cursor: pointer;  /*fare üzerine gelince el işareti gösterir*/
+    font-size: 25px;
+}
+
+.secenekler button.selected {
+    background:#FF00006B;
+}
+
+/* İLERİ GERİ BUTONLARI */
+.ilerigeributon button {
+    margin: 20px 10px 0; /*üstten 20px, sağ ve soldan 10px, alttan 0px boşluk verir*/
+    padding: 10px 20px;  /*içten yukarı-aşağı,sağ-sol boşluk verir*/
+    border: none;  /*kenarlık kaldırılır*/
+    border-radius: 8px;   /*köşeyi yuvarlatır.*/
+    background: #c47a7a;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;  /*fare üzerine gelince el işareti gösterir*/
+    font-size: 20px;
+}
+
+/* SONUÇ ÜRÜN */
+.urun {
+     width: 300px;
+     margin: 30px auto; /*Üst-alt 30px boşluk verir ve elemanı yatayda ortalar */
+    display: block;  /*Elemanı blok eleman yapar, alt satıra geçmesini sağlar*/
+    background-color: #f0f0f0;
+    border-radius: 20px; /* köşeyi yuvarlatır */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15); /* gölge efekti */
+    padding: 20px; /* içerikle kenarlar arasına her taraftan 20px boşluk bırakır */
+}
+/* SONUÇ EKRANI */
+
+.sonuc-ekran {
+    max-width: 600px;
+    margin: 30px auto;  /*üst-alt 30px boşluk verir ve kutuyu yatayda ortalar*/
+    border-radius: 20px;
+    text-align: center; /*metni ortalar*/
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);  /*gölge efekti*/
+    padding: 30px;   /*iç boşluk*/
+    background :linear-gradient(145deg, #fff0f5, #ffffff); /*geçişli arka plan*/
+
+}
+
+/* Başlık */
+.sonuc-ekran {
+    max-width: 90%; 
+    margin: 20px auto; 
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);  /*gölge efekti*/
+    padding: 20px; 
+        background: linear-gradient(145deg, #fff0f5, #ffffff);  
+}
+
+/* Başlık */
+.sonuc-baslik {
+    font-size: 24px; 
+    margin-bottom: 15px;  /*alt tarafa dış boşluk*/
+}
+
+/* Cilt tipi */
+.sonuc-tipi {
+    font-size: 18px; 
+    color: #c47a7a;
+    margin-bottom: 15px;
+}
+
+/* Açıklama */
+.sonuc-metin {
+    font-size: 18px; 
+    line-height: 1.5;  /*Satırlar arasındaki boşluğu yazı boyutunun 1.5 katı yapar*/
+    margin-bottom: 15px; /*alt tarafa dış boşluk*/
+    text-align: justify; /*metni iki yana yaslar,yani hem sol hem sağ kenar düzgün hizalanır*/
+}
+
+/* Buton */
+.btn {
+    font-size: 20px; 
+    padding: 12px 25px; /*İçten yukarı-aşağı 12px, sağ-sol 25px boşluk verir*/
+    display: inline-block;  /*eleman yan yana durabilir ama genişlik ve yükseklik alabilir*/
+    margin-top: 10px;      /* üste boşluk ekler*/
+}
+
+
+
+
+.bilgi-kutu {
+    display: none;            /*elemanı gizler,sayfada gözükmez*/
+    max-width: 600px;         /*genişliği 600px'i geçemez*/
+    margin: 160px auto 30px;   /*üstten 160px, alttan 30px boşluk verir; yatayda ortalar*/
+    padding: 25px;             /*İçten her tarafta 25px boşluk bırakır.*/
+    background: white;
+    border-radius: 12px;                        /*köşeleri yuvarlatır*/
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);   /*kutunun altına yumuşak gölge verir*/
+    text-align: center;                         /*içindeki metinleri ortalar*/
+}

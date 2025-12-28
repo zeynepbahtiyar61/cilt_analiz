@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Cilt Analizi</title>
+<link rel="stylesheet" href="index.css">
+</head>
+
+     <!-- CİLT ANALİZİ SAYFASI: İLERLEME ÇUBUĞU,SORU GÖRSELİ,SORU METNİ,SEÇENEKLER VE NAVİGASYON BUTONLARI-->
+
+<body class="analiz-bg">
+
+<div id="analiz" class="analiz">
+
+    <div class="progress">
+        <div id="progress-bar"></div>
+    </div>
+
+    <img id="gorsel" class="soru-gorsel" src="">
+    <h2 id="soru"></h2>
+
+    <div id="secenekler" class="secenekler"></div>
+
+    <div class="ilerigeributon">
+        <button onclick="geri()">Geri</button>
+        <button onclick="ileri()">İleri</button>
+    </div>
+</div>
+     
+<script>
+    //SAYFA TAMAMEN YÜKLENDİKTEN SONRA ÇALIŞACAK KODLARI BURAYA YAZIYORUZ.
+document.addEventListener("DOMContentLoaded", function () {
+    
+    //CİLT ANALİZİ İÇİN SORULAR,HER SORU İÇİN GÖRSEL VE CEVAP SEÇENEKLERİNİ İÇEREN DİZİ.
+
+var sorular = [
+ { soru:"Cinsiyetiniz nedir?", g:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTFnhO46hw3rN7VkNWE1OdiklpQMWcktxhLA&s",
+   sec:["Kadın","Erkek"] },
+
+ { soru:"Cilt hassasiyetiniz nedir?", g:"https://img.freepik.com/premium-vector/soft-skin-line-icon-cosmetic-sensitive-skin-lightweight-feather-linear-pictogram-dermatologist-beauty-skincare-product-outline-icon-editable-stroke-isolated-vector-illustration_995545-83.jpg",
+   sec:["Cildim rahat","Hassas","Çok hassas"] },
+
+ { soru:"Sizi günlük rahatsız eden nedir?", g:"https://static.vecteezy.com/system/resources/previews/018/993/079/non_2x/atopic-dermatitis-skin-disease-line-icon-illustration-vector.jpg",
+   sec:["Kuruluk","Yağlılık","Sivilce"] },
+
+ { soru:"Cildiniz gün içinde nasıl?", g:"https://media.istockphoto.com/id/997567592/tr/vekt%C3%B6r/sorun-cilt-sat%C4%B1r%C4%B1-simgesi.jpg?s=612x612&w=0&k=20&c=BindaZSAvWhJZN1a5_p53xrN_-GcjBsoyRMEJmndJK0=",
+   sec:["Yağlı","Kuru","Normal","Karma"] },
+
+ { soru:"Ciltte parlama olur mu?", g:"https://media.istockphoto.com/id/1466713401/vector/beauty-and-clean-face-skin-silhouette-icon-healthy-fresh-skin-glyph-pictogram-facial.jpg?s=612x612&w=0&k=20&c=YCjA-a_j5CR_E-P3o3fDHDTwdjdzUoxgJRVRgpS6LiE=",
+   sec:["Evet","Hayır"] },
+
+ { soru:"Bazen yağlı bazen kuru mu?", g:"https://static.vecteezy.com/system/resources/previews/060/018/540/non_2x/dry-skin-line-icon-free-vector.jpg",
+   sec:["Evet","Hayır"] },
+
+ { soru:"Sivilce / siyah nokta olur mu?", g:"https://www.shutterstock.com/image-vector/acne-skin-outline-icon-problems-260nw-2203128083.jpg",
+   sec:["Sık","Ara sıra","Hiç"] },
+
+ { soru:"Cildinizin nem seviyesi?", g:"https://img.freepik.com/premium-vektor/kollajen-cilt-damlasi-ikonu-anahat-vektor-sac-akne-kozmetik-yuz_96318-107307.jpg",
+   sec:["Çok kuru","Normal","Yağlı"] }
+];
+     
+  //ANKET İÇİN GEREKLİ DEĞİŞKENLER: ADIM TAKİBİ,KULLANICI CEVAPLARI VE CİLT TİPİ PUANLARI.
+var adim = 0;
+var cevaplar = [];
+
+var puan = {
+    yagli: 0,
+    kuru: 0,
+    karma: 0
+};
+  
+//HTML ELEMENTLERİNİ SEÇİYORUZ: SORU METNİ,SEÇENEKLER,SORU GÖRSELİ VE İLERLEME ÇUBUĞU.
+var soruEl = document.getElementById("soru");
+var seceneklerEl = document.getElementById("secenekler");
+var gorselEl = document.getElementById("gorsel");
+var progressBar = document.getElementById("progress-bar");
+
+window.ileri = function () {
+    if (cevaplar[adim] === undefined) {
+        alert("Lütfen bir seçenek seçin");
+        return;
+    }
+    if (adim < sorular.length - 1) {
+        adim++;
+        yukle();
+    } else {
+        sonuc();
+    }
+};
+
+window.geri = function () {
+    if (adim > 0) {
+        adim--;
+        yukle();
+    }
+};  
+
+ //MEVCUT SORUYU VE GÖRSELİ YÜKLER,SEÇENEK BUTONLARINI OLUŞTURUR VE TIKLANAN SEÇENEĞİ KAYDEDİP VURGULAR.
+
+function yukle() {
+    soruEl.innerText = sorular[adim].soru;
+    gorselEl.src = sorular[adim].g;
+    seceneklerEl.innerHTML = "";
+
+    progressBar.style.width = ((adim + 1) / sorular.length * 100) + "%";
+
+    sorular[adim].sec.forEach(function(sec) {
+        var btn = document.createElement("button");
+        btn.innerText = sec;
+
+        btn.onclick = function () {
+            cevaplar[adim] = sec;
+
+            var butonlar = document.querySelectorAll(".secenekler button");
+            for (var i = 0; i < butonlar.length; i++) {
+                butonlar[i].classList.remove("selected");
+            }
+            btn.classList.add("selected");
+
+            //KULLANICININ SEÇİMİNE GÖRE CİLT TİPİ PUANLARINI ARTIRIR VE BUTONU SAYFAYA EKLER.
+            if (sec === "Yağlı" || sec === "Yağlılık") puan.yagli++;
+            if (sec === "Kuru" || sec === "Kuruluk" || sec === "Çok kuru") puan.kuru++;
+            if (sec === "Karma" || sec === "Ara sıra") puan.karma++;
+        };
+
+        seceneklerEl.appendChild(btn);
+    });
+}
+    // KULLANICININ CİLT TİPİ PUANLARINA GÖRE CİLT TİPİNİ BELİRLER VE İLGİLİ BAKIM ÖNERİSİ İLE GÖRSELİ HAZIRLAR.
+function sonuc() {
+
+    var ciltTipi = "";
+    var urunResim = "";
+    var urunMetin = "";
+
+    if (puan.yagli > puan.kuru && puan.yagli > puan.karma) {
+        ciltTipi = "Yağlı Cilt";
+        urunResim = "yağlı.jpg.jpeg"
+        urunMetin = `Yağlı ciltlerde yüz genellikle parlak ve gözenekler belirgindir. Gözeneklerde biriken yağ ve kir akne ve siyah noktaya yol açabilir. Yanlış bakım cildin doğal yağ dengesini bozabilir. Yağlı ciltlerde yaşlanma belirtileri genellikle daha az görülür.
+<br><br>
+Yağlı cildi sağlıklı, mat ve pürüzsüz bir görünüme kavuşturmak için düzenli ve doğru bir cilt bakım rutini uygulanmalıdır. Temel adımlar: temizleme, arındırma ve nemlendirmedir.
+<br><br>
+Yağlı ciltler, yağ dengesini bozmadan temizlenmelidir. Sabun yerine özel jel veya köpük temizleyiciler kullanılmalı, sabah ve akşam olmak üzere günde iki kez temizlenmelidir.
+<br><br>
+Nemlendirme ihmal edilmemeli; hafif, yağsız ve jel formunda ürünler tercih edilmelidir. Tonikler gözenekleri arındırır ve cildi sıkılaştırır.
+<br><br>
+Haftalık peeling ve yüz maskeleri, ölü deriyi uzaklaştırır, siyah nokta oluşumunu azaltır ve cildin daha temiz görünmesini sağlar.`;
+    }
+    else if (puan.kuru > puan.yagli && puan.kuru > puan.karma) {
+        ciltTipi = "Kuru Cilt";
+        urunResim = "kuru.jpg.jpeg";
+        urunMetin = "Kuru cilt tipinde parlama ve belirgin gözenek görülmez. Nemsizlikten kaynaklanan gerginlik, pullanma ve ince çizgiler oluşabilir.<br><br>" +
+"Temel bakım adımları: temizleme, nemlendirme ve yatıştırmadır. Cilt sabah ve akşam nazikçe temizlenmeli, sabun yerine süt, losyon veya jel formunda ürünler kullanılmalıdır.<br><br>" +
+"Nemlendirme ihmal edilmemeli; hafif ve yoğun nem sağlayan ürünler tercih edilmelidir. Göz çevresi gibi hassas bölgeler için özel nemlendiriciler kullanılabilir.<br><br>" +
+"Tonik, alkol içermeyen ve yatıştırıcı ürünlerden seçilmelidir.<br><br>" +
+"Haftalık peeling ve maske, ölü hücreleri temizler, cildi besler ve nem takviyesi sağlar; haftada 1–3 kez uygulanmalıdır.<br><br>" +
+"Düzenli ve doğru bakım ile kuru cilt daha yumuşak, nemli ve sağlıklı bir görünüme kavuşur.";
+
+    }
+    else {
+        ciltTipi = "Karma Cilt";
+        urunResim = "karma.jpg.jpeg";
+        urunMetin ="Karma cilt, hem yağlı hem kuru bölgeleri bir arada taşır. T bölgesi (alın, burun, çene) genellikle yağlı, diğer bölgeler kuru olabilir.<br><br>" +
+"Temel bakım adımları: temizleme, nemlendirme ve cildi dengelemektir.<br><br>" +
+"Cilt temizliği: Karma ciltler için yüz temizleme jeli veya köpük kullanılmalı, sabah ve akşam uygulanmalıdır. T bölgesi için yağ kontrolü, kuru bölgeler için nemlendirme önemlidir.<br><br>" +
+"Tonik: Karma ciltler için tonikler gözenekleri arındırır, cildi sıkılaştırır ve T bölgesindeki fazla yağı dengelemeye yardımcı olur.<br><br>" +
+"Peeling ve maske: Haftada 1-3 kez peeling ve maske uygulanarak ölü hücreler uzaklaştırılır, cilt yenilenir ve nem takviyesi sağlanır.<br><br>" +
+"Nemlendirme: Karma ciltler için jel veya krem formunda nemlendiriciler kullanılmalı, T bölgesi yağlı ise hafif ürünler tercih edilmelidir.<br><br>" +
+"Düzenli ve doğru bakım ile karma cilt daha dengeli, canlı ve sağlıklı bir görünüme kavuşur.";
+    } 
+      
+  //SONUÇ EKRANINI OLUŞTURUR: CİLT TİPİ,GÖRSEL VE BAKIM ÖNERİSİ METNİNİ SAYFAYA YERLEŞTİRİR.
+    var analizDiv = document.getElementById("analiz");
+    analizDiv.classList.add("sonuc-ekran");
+
+    analizDiv.innerHTML = `
+        <h2 class="sonuc-baslik">Analiz Sonucu</h2>
+        <h3 class="sonuc-tipi">${ciltTipi}</h3>
+        <img src="${urunResim}" class="urun">
+        <p class="sonuc-metin">${urunMetin}</p>
+        <a href="index.html" class="btn">Ana Sayfaya Dön</a>
+    `;
+}
+
+yukle();
+
+}); 
+</script>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Sitesi</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- ÜST MENÜ ALANI : LOGO,SAYFA LİNKLERİ VE JAVASCRİPT İLE AÇILIP KAPANAN BİLGİ KUTULARI YAPTIK.-->
+    <div class="ust-menu">
+    
+        <div class="logo"><img src="logo.jpg.png" alt=""></div>
+    <div class="menu-linkleri">
+        <a href="index.html">ANASAYFA</a>
+        <a href="#" onclick="iletisimGoster(); return false;">İLETİŞİM</a>
+        <a href="#" onclick="hakkimizdaGoster(); return false;">HAKKIMIZDA</a>
+    </div>
+</div>
+<!-- İLETİŞİM VE HAKKIMIZDA BİLGİLERİNİ İÇEREN GENEL BİLGİLENDİRME ALANI.-->
+<div id="iletisim" class="bilgi-kutu">
+    <h2>İletişim</h2>
+    <p>Email: info@ciltanalizi.com</p>
+    <p>Telefon: 0541 501 17 28</p>
+</div>
+
+<div id="hakkimizda" class="bilgi-kutu">
+    <h2>Hakkımızda</h2>
+    <p>Cildini anlaman için küçük sorular soruyor ve sana özel bir analiz sunuyoruz. Böylece cilt tipini ve ihtiyaçlarını kolayca görebiliyor, günlük bakımını bilinçli bir şekilde planlayabiliyorsun.
+Amacımız, cildini tanımayı ve doğru bakım adımlarını bulmayı kolaylaştırmak. Her cilt farklıdır ve her cilt kendine özel bir bakımı hak eder.</p>
+</div>
+
+<script>
+// jAVASCRİPT FONSKİYONLARI
+function kapatHepsi() {
+    document.getElementById("iletisim").style.display = "none";
+    document.getElementById("hakkimizda").style.display = "none";
+}
+
+function iletisimGoster() {
+    kapatHepsi();
+    document.getElementById("iletisim").style.display = "block";
+}
+
+function hakkimizdaGoster() {
+    kapatHepsi();
+    document.getElementById("hakkimizda").style.display = "block";
+}
+</script>
+
+
+
+    <!-- ANA SAYFANIN RESMİ,METNİ VE BUTONU -->
+    <div class="anaekran">
+        <h1>Cilt analizi: Hangi cilt türüne sahibim?</h1>
+        <p>Her cilt farklıdır. Doğru bakımı cilt analiziyle belirleyin.</p>
+
+       <a href="analiz.html" class="btn">Analize Başla</a>
+    </div>
+
+   
+
+    <!-- TANITIM -->
+    <div class="tanitim">
+        <h2>Neden Cilt Analizi Yapmalıyım?</h2>
+        <p>
+            Her cilt farklıdır ve her bireyin cilt yapısı benzersizdir. Kimi zaman yanlış ürün kullanmak cildi kurutabilir, kimi zaman ise aşırı yağlanmaya veya tahrişe yol açabilir. Bu yüzden cilt analizi yapmak, cildin ihtiyaçlarını doğru bir şekilde anlamak için çok önemlidir. Cilt analizi sayesinde hangi cilt tipine sahip olduğun belirlenir ve sana en uygun bakım yöntemleri ve ürünler önerilir. Böylece cildin daha sağlıklı, parlak ve dengeli bir görünüme kavuşur. Ayrıca doğru bakım uygulamak, hem zaman hem de para tasarrufu sağlar; çünkü gereksiz ürünlerden ve yanlış uygulamalardan kaçınmış olursun. Kısacası, cilt analizi yapmak, cildine değer vermek ve ona hak ettiği özeni göstermek için atılacak en doğru adımdır.
+        </p>
+    </div>
+
+    <!-- CİLT TÜRLERİ -->
+    <div class="cilt-turleri">
+        <h2>Cilt Türleri</h2>
+        <ul>
+            <li><strong>Kuru Cilt:</strong> Nemini kaybetmiş, gergin ve mat görünüm.</li>
+        <li><strong>Yağlı Cilt:</strong> T bölgesinde parlama ve gözenekler belirgin.</li>
+        <li><strong>Karma Cilt:</strong> Yüzün bazı bölgeleri yağlı, bazıları kuru.</li>
+        <li><strong>Hassas Cilt:</strong> Kolayca kızaran ve tahriş olan cilt tipi.</li>
+        </ul>
+    </div>
+
+    <!-- NASIL ÇALIŞIR -->
+    <div class="nasil-calisir">
+        <h2>Cilt Analizi Nasıl Yapılır?</h2>
+        <ol>
+           <li><strong>Cilt Gözlemi:</strong> Renk, parlaklık ve gözenekler incelenir.</li>
+        <li><strong>Nem Ölçümü:</strong> Cildin nem oranı tespit edilir.</li>
+        <li><strong>Yağ Düzeyi Testi:</strong> Sebum miktarı ölçülür.</li>
+        <li><strong>Hassasiyet Testi:</strong> Cilt reaksiyonları değerlendirilir.</li>
+        <li><strong>Sonuçların Değerlendirilmesi:</strong> Cilt tipi ve bakım önerileri belirlenir.</li>
+        </ol>
+    </div>
+<!-- İSTATİSTİK BİLGİLER -->
+<section class="istatistik">
+    <h2>Cilt Bakımında Önemli İstatistikler</h2>
+
+    <div class="istatistik-kart">
+        <h3>%80</h3>
+        <p>
+            Kullanıcı yanlış ürün kullanıyor.
+            Cilt tipini bilmeden ürün seçmek, cilt sorunlarına yol açabilir.
+        </p>
+    </div>
+
+    <div class="istatistik-kart">
+        <h3>%70</h3>
+        <p>
+            Kendi cilt tipini bilmiyor.
+            Doğru bakım için önce cildini tanımak gerekiyor.
+        </p>
+    </div>
+
+    <div class="istatistik-kart">
+        <h3>%60</h3>
+        <p>
+            Cilt bakımını düzensiz yapıyor.
+            Düzenli bakım, cildin sağlıklı görünmesini sağlar.
+        </p>
+    </div>
+
+    <div class="istatistik-kart">
+        <h3>%90</h3>
+        <p>
+            Doğru bakım yapanlar cilt sorunlarında azalma görüyor.
+            Cilt tipine uygun ürün kullanmak çok etkilidir.
+        </p>
+    </div>
+
+    <div class="istatistik-kart">
+        <h3>%50</h3>
+        <p>
+            Güneş kremi kullanmıyor.
+            Cildi UV ışınlarından korumak, yaşlanmayı ve lekelenmeyi önler.
+        </p>
+    </div>
+</section>
+
+</body>
+</html>
+</body>
